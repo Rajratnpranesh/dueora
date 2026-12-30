@@ -1,0 +1,224 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-ivory text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+  }
+  ::selection {
+    background: #b5e8c8;
+    color: #102b29;
+  }
+  :focus-visible {
+    outline: 2px solid #27704b;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .on-forest :focus-visible {
+    outline-color: #b5e8c8;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+@layer components {
+  /* Display type: heavy, slightly condensed, tightly set. */
+  .display {
+    font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 0.94;
+  }
+  .t-hero {
+    font-size: clamp(3.1rem, 7vw, 6.1rem);
+  }
+  .t-section {
+    font-size: clamp(2.5rem, 5.7vw, 5.25rem);
+  }
+  .t-sub {
+    font-size: clamp(2rem, 3.8vw, 3.4rem);
+  }
+  .label-mono {
+    @apply font-mono text-[11px] uppercase tracking-[0.14em];
+  }
+  .field {
+    @apply w-full rounded-md border border-ink/20 bg-white px-3.5 py-2.5 text-[15px] text-ink placeholder:text-muted/70 transition-colors;
+  }
+  .field:hover {
+    @apply border-ink/40;
+  }
+  .field[aria-invalid="true"] {
+    @apply border-red-700;
+  }
+  .hairline {
+    @apply border-ink/10;
+  }
+  .on-forest .hairline {
+    @apply border-ivory/15;
+  }
+
+  /* Range input */
+  .range {
+    @apply h-6 w-full cursor-pointer appearance-none bg-transparent;
+  }
+  .range::-webkit-slider-runnable-track {
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(
+      to right,
+      #102b29 0%,
+      #102b29 var(--fill, 50%),
+      rgba(23, 37, 34, 0.18) var(--fill, 50%),
+      rgba(23, 37, 34, 0.18) 100%
+    );
+  }
+  .range::-moz-range-track {
+    height: 3px;
+    border-radius: 2px;
+    background: rgba(23, 37, 34, 0.18);
+  }
+  .range::-moz-range-progress {
+    height: 3px;
+    border-radius: 2px;
+    background: #102b29;
+  }
+  .range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    margin-top: -7.5px;
+    height: 18px;
+    width: 18px;
+    border-radius: 9999px;
+    background: #f6f5ee;
+    border: 2px solid #102b29;
+  }
+  .range::-moz-range-thumb {
+    height: 14px;
+    width: 14px;
+    border-radius: 9999px;
+    background: #f6f5ee;
+    border: 2px solid #102b29;
+  }
+}
+
+@layer utilities {
+  .grid-paper {
+    background-image: linear-gradient(to right, rgba(246, 245, 238, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(246, 245, 238, 0.045) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+}
+
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+.flow-dash {
+  stroke-dasharray: 2 6;
+  animation: flow-dash 1.4s linear infinite;
+}
+@keyframes token-travel {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+@keyframes token-fade {
+  0% {
+    opacity: 0;
+  }
+  12%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@keyframes wave {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+.wave-bar {
+  animation: wave 0.9s ease-in-out infinite;
+}
+
+/* Labels pinned to the ribbon: the wrapper is moved every frame, the child fades in. */
+.ribbon-label > * {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ribbon-label[data-on="1"] > * {
+  opacity: 1;
+  transform: none;
+}
+
+/* A single event travelling an audience pathway. */
+.network-dot {
+  offset-rotate: 0deg;
+  animation: token-travel 3.6s cubic-bezier(0.65, 0, 0.35, 1) infinite, network-fade 3.6s linear infinite;
+}
+@keyframes network-fade {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  15%,
+  80% {
+    opacity: 1;
+  }
+}
