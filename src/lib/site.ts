@@ -4,7 +4,10 @@ export const site = {
   positioning: "AI-powered collections and payments, designed around the people behind every balance.",
   description:
     "Dueora is building an AI-native financial recovery platform that helps lenders, collection agencies and businesses coordinate customer engagement, simplify repayments and improve financial outcomes — without replacing their existing systems.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+  // Explicit setting first, then the production domain Vercel provides at build time.
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000"),
   stage:
     "Dueora is an early-stage company preparing for design partnerships and pilot deployments. Product previews on this site are illustrative and use synthetic data.",
 };
