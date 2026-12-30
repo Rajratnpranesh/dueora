@@ -18,12 +18,12 @@ Production: `npm run build && npm start`. Type check: `npm run typecheck`.
 
 ## Hosting
 
-- **GitHub Pages (current):** every push to `main` runs `.github/workflows/pages.yml`, which builds a
-  static export (`GITHUB_PAGES=true`) and deploys it. Pages serves files only, so the inquiry API
-  route is left out and the form shows a "not connected" notice. To make the form work there, set a
-  repository variable `INQUIRY_ENDPOINT` to an external form endpoint that accepts JSON and answers
-  `{"ok": true}`.
-- **A Node host:** `npm run build && npm start` runs the full site, including the inquiry route.
+- **Vercel (current):** deploys the full site, including the inquiry route. Set `RESEND_API_KEY`
+  and `INQUIRY_TO_EMAIL` there so inquiries are emailed.
+- **Any Node host:** `npm run build && npm start`.
+- **Static hosts:** `GITHUB_PAGES=true npm run build` produces a static export in `out/` (remove
+  `src/app/api` first). The form then needs `NEXT_PUBLIC_INQUIRY_ENDPOINT`, or it shows a
+  "not connected" notice.
 
 ## Configuration
 
