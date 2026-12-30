@@ -30,6 +30,7 @@ Production: `npm run build && npm start`. Type check: `npm run typecheck`.
 | Variable | Purpose |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Canonical URL for metadata, Open Graph, sitemap and robots. |
+| `RESEND_API_KEY`, `INQUIRY_TO_EMAIL` | If both are set, each inquiry is emailed through Resend. Checked first. |
 | `INQUIRY_WEBHOOK_URL` | If set, each validated inquiry is POSTed there as JSON. |
 | `INQUIRY_DIR` | If no webhook is set, inquiries are appended to `<dir>/inquiries.jsonl` (default `./data`). |
 

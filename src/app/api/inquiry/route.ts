@@ -30,13 +30,57 @@ function limited(key: string) {
 
 type Stored = ReturnType<typeof normalizeInquiry> & { id: string; receivedAt: string };
 
-/** Returns true only when the inquiry has verifiably been handed off or written. */
+const escapeHtml = (v: string) => v.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] as string);
+
+/** Send the inquiry as an email through Resend. True only if Resend accepted it. */
+async function sendEmail(entry: Stored, apiKey: string, to: string): Promise<boolean> {
+  const rows: [string, string][] = [
+    ["Name", entry.name],
+    ["Work email", entry.email],
+    ["Company", entry.company],
+    ["Role", entry.title],
+    ["Business type", entry.businessType],
+    ["Primary challenge", entry.challenge],
+    ["Portfolio or receivables size", entry.size || "Not given"],
+    ["Message", entry.message || "None"],
+    ["Received", entry.receivedAt],
+    ["Reference", entry.id],
+  ];
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
+    body: JSON.stringify({
+      // Resend's shared sender works without a verified domain, but only delivers to
+      // the address the Resend account was created with. Set INQUIRY_FROM_EMAIL once
+      // a domain is verified.
+      from: process.env.INQUIRY_FROM_EMAIL || "Dueora inquiries <onboarding@resend.dev>",
+      to: [to],
+      reply_to: entry.email,
+      subject: `New Dueora inquiry: ${entry.name}, ${entry.company}`,
+      text: rows.map(([k, v]) => `${k}: ${v}`).join("\n"),
+      html: `<table cellpadding="6" style="font-family:sans-serif;font-size:14px">${rows
+        .map(([k, v]) => `<tr><td style="color:#52635B;vertical-align:top">${k}</td><td>${escapeHtml(v).replace(/\n/g, "<br>")}</td></tr>`)
+        .join("")}</table>`,
+    }),
+    signal: AbortSignal.timeout(8000),
+  });
+  return res.ok;
+}
+
+/**
+ * Returns true only when the inquiry has verifiably been handed off or written.
+ * Order: email (Resend), then webhook, then a local file on hosts with a writable disk.
+ */
 async function record(entry: Stored): Promise<boolean> {
+  const resendKey = process.env.RESEND_API_KEY;
+  const to = process.env.INQUIRY_TO_EMAIL;
+  if (resendKey && to) return sendEmail(entry, resendKey, to);
+
   const webhook = process.env.INQUIRY_WEBHOOK_URL;
   if (webhook) {
     const res = await fetch(webhook, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(entry),
       signal: AbortSignal.timeout(8000),
     });
