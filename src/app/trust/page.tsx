@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Trust & security",
   description:
     "How Dueora approaches compliance, governance and security: deterministic policy controls, human review for sensitive decisions and full audit trails.",
-  alternates: { canonical: "/trust" },
+  alternates: { canonical: "./trust" },
 };
 
 const governance = [

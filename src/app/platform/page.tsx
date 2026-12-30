@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: "Platform overview",
   description:
     "How Dueora connects existing financial systems, AI-driven engagement, deterministic policy controls and human review into one orchestration layer.",
-  alternates: { canonical: "/platform" },
+  alternates: { canonical: "./platform" },
 };
 
 const products: { name: string; status: Status; body: string; href: string }[] = [

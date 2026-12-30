@@ -13,7 +13,7 @@ const sans = Instrument_Sans({ subsets: ["latin"], variable: "--font-sans", disp
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase: new URL(site.url.replace(/\/?$/, "/")),
   title: {
     default: "Dueora — Good for business. Better for people.",
     template: "%s · Dueora",
@@ -25,14 +25,14 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: "Dueora — Good for business. Better for people.",
     description: site.positioning,
-    url: "/",
+    url: "./",
   },
   twitter: {
     card: "summary_large_image",
     title: "Dueora — Good for business. Better for people.",
     description: site.positioning,
   },
-  alternates: { canonical: "/" },
+  alternates: { canonical: "./" },
 };
 
 export const viewport: Viewport = {

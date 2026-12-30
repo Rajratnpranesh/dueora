@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Small businesses",
   description:
     "Dueora Business (planned): a unified view of accounts receivable and accounts payable for small businesses, connected to existing accounting systems.",
-  alternates: { canonical: "/solutions/small-businesses" },
+  alternates: { canonical: "./solutions/small-businesses" },
 };
 
 const steps = [

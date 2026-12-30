@@ -4,7 +4,7 @@ import { LegalDraft } from "@/components/site/LegalDraft";
 export const metadata: Metadata = {
   title: "Privacy policy (draft)",
   description: "Draft privacy policy placeholder. Requires legal review before publication.",
-  alternates: { canonical: "/privacy" },
+  alternates: { canonical: "./privacy" },
   robots: { index: false },
 };
 

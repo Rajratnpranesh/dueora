@@ -16,6 +16,15 @@ npm run dev                  # http://localhost:3000
 
 Production: `npm run build && npm start`. Type check: `npm run typecheck`.
 
+## Hosting
+
+- **GitHub Pages (current):** every push to `main` runs `.github/workflows/pages.yml`, which builds a
+  static export (`GITHUB_PAGES=true`) and deploys it. Pages serves files only, so the inquiry API
+  route is left out and the form shows a "not connected" notice. To make the form work there, set a
+  repository variable `INQUIRY_ENDPOINT` to an external form endpoint that accepts JSON and answers
+  `{"ok": true}`.
+- **A Node host:** `npm run build && npm start` runs the full site, including the inquiry route.
+
 ## Configuration
 
 | Variable | Purpose |

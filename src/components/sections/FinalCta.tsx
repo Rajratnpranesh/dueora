@@ -57,7 +57,7 @@ export function FinalCta({ as: As = "h2" }: { as?: "h1" | "h2" }) {
             contact the creditor or agency named on your statement.
           </p>
         </div>
-        <div id="inquiry" className="scroll-mt-28">
+        <div id="inquiry" className="scroll-mt-28 self-start">
           <PartnershipForm />
         </div>
       </Container>

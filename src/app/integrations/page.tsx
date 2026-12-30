@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Integrations",
   description:
     "Dueora is designed to sit on top of existing loan, accounting, CRM and payment systems through APIs, webhooks and batch workflows.",
-  alternates: { canonical: "/integrations" },
+  alternates: { canonical: "./integrations" },
 };
 
 const gateway = [

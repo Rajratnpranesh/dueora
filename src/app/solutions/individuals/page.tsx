@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: "For individuals",
   description:
     "A preview of Dueora Wallet, a planned consumer experience for understanding obligations, exploring repayment options and asking for help.",
-  alternates: { canonical: "/solutions/individuals" },
+  alternates: { canonical: "./solutions/individuals" },
 };
 
 const principles = [

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: "Lenders & debt buyers",
   description:
     "Dueora Recover: AI-native servicing orchestration for consumer lenders, specialty finance companies and debt buyers, layered on existing systems.",
-  alternates: { canonical: "/solutions/financial-institutions" },
+  alternates: { canonical: "./solutions/financial-institutions" },
 };
 
 export default function Page() {

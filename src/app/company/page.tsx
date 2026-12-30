@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Company",
   description:
     "Dueora is an early-stage company building AI-native financial recovery infrastructure, preparing for design partnerships and pilot deployments.",
-  alternates: { canonical: "/company" },
+  alternates: { canonical: "./company" },
 };
 
 const beliefs = [

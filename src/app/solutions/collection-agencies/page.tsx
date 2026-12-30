@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: "Collection agencies",
   description:
     "An intelligence layer for collection agencies: routine outreach handled within your policies, exceptions routed to your team with context, and your system of record left in place.",
-  alternates: { canonical: "/solutions/collection-agencies" },
+  alternates: { canonical: "./solutions/collection-agencies" },
 };
 
 const changes = [

@@ -6,7 +6,7 @@ import { CtaBand } from "@/components/sections/FinalCta";
 export const metadata: Metadata = {
   title: "FAQ",
   description: "Straight answers about what Dueora is, what exists today and what is planned.",
-  alternates: { canonical: "/faq" },
+  alternates: { canonical: "./faq" },
 };
 
 const faqs = [

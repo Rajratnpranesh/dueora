@@ -19,6 +19,13 @@ type State =
   | { kind: "success" }
   | { kind: "error"; message: string };
 
+/**
+ * Where inquiries go. On a Node host this is the site's own API route. A static
+ * host (GitHub Pages) has no server, so it needs an external form endpoint in
+ * NEXT_PUBLIC_INQUIRY_ENDPOINT; without one the form says so instead of pretending.
+ */
+const ENDPOINT = process.env.NEXT_PUBLIC_INQUIRY_ENDPOINT || (process.env.NEXT_PUBLIC_STATIC_HOST ? "" : "/api/inquiry");
+
 const order: (keyof InquiryInput)[] = [
   "name",
   "email",
@@ -61,17 +68,17 @@ export function PartnershipForm() {
 
     setState({ kind: "submitting" });
     try {
-      const res = await fetch("/api/inquiry", {
+      const res = await fetch(ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({ ...clean, website: trap }),
       });
       const data = (await res.json().catch(() => null)) as
-        | { recorded?: boolean; errors?: InquiryErrors; message?: string }
+        | { recorded?: boolean; ok?: boolean; errors?: InquiryErrors; message?: string }
         | null;
 
       // Only confirm when the server says the inquiry was actually recorded.
-      if (res.ok && data?.recorded === true) {
+      if (res.ok && (data?.recorded === true || data?.ok === true)) {
         setState({ kind: "success" });
         setValues(emptyInquiry);
         requestAnimationFrame(() => successRef.current?.focus());
@@ -96,6 +103,19 @@ export function PartnershipForm() {
       });
     }
   };
+
+  if (!ENDPOINT) {
+    return (
+      <div className="rounded-lg bg-ivory p-6 text-ink sm:p-8" role="note">
+        <h3 className="font-display text-2xl font-bold tracking-tight">The inquiry form isn&apos;t connected on this preview yet.</h3>
+        <p className="mt-3 text-[15px] leading-relaxed text-muted">
+          This copy of the site is a static preview with no server behind it, so it can&apos;t receive
+          messages. Nothing you type here would be sent, so the form is switched off rather than
+          pretending to work.
+        </p>
+      </div>
+    );
+  }
 
   if (state.kind === "success") {
     return (

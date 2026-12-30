@@ -4,7 +4,7 @@ import { LegalDraft } from "@/components/site/LegalDraft";
 export const metadata: Metadata = {
   title: "Terms of service (draft)",
   description: "Draft terms of service placeholder. Requires legal review before publication.",
-  alternates: { canonical: "/terms" },
+  alternates: { canonical: "./terms" },
   robots: { index: false },
 };
 

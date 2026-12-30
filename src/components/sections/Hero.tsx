@@ -99,7 +99,7 @@ export function Hero() {
       {/* Without JavaScript, the ribbon is a still image of the same artwork. */}
       <noscript>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/brand/ribbon-hero.png" alt="" width={979} height={832} className="pointer-events-none absolute bottom-0 right-[-7vw] hidden h-full w-[68vw] object-contain lg:block" />
+        <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/brand/ribbon-hero.png`} alt="" width={979} height={832} className="pointer-events-none absolute bottom-0 right-[-7vw] hidden h-full w-[68vw] object-contain lg:block" />
       </noscript>
 
       <ul className="sr-only">
